@@ -17,21 +17,22 @@ function getIdFromButton(){
     return id
 }
 
-async function findPais(id){
+function findPais(id){
     console.log('--------------------------------------')
-    console.log('Llama a la function GET ID FROM BUTTON')
+    console.log('Llama a la function FIND EMPLEADO')
     console.log('--------------------------------------')
-
-    try{
-        const pais = await getPais(id)
-        console.log(pais, 'empleado')
-        salida.textContent = `El Pais buscado es: ${pais}`
-    }catch (error){
-        console.log(error, 'Error')
-        salida.textContent = error
-    }
+    getPais(id)
+        .then((pais) =>{
+            console.log("PROMISE RESOLVE, PASO PRO EL THEN")
+            console.log(pais, 'pais')
+            salida.textContent = `El Pais buscado es ${pais}`
+        })
+        .catch((error)=>{
+            console.log("PROMISE RESOLVE, PASO POR EL CATCH")
+            console.log(error, 'error')
+            salida.textContent = error
+        })
 }
-
 btn.addEventListener("click", ()=> {
     console.log('--------------------------------------')
     console.log('Llama a la function ADD EVENT LISTENER')
