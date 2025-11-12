@@ -1,4 +1,5 @@
 import { getPais } from "./services/getPaisService.js";
+import { getRegion } from "./services/getRegionService.js";
 
 const btn = document.getElementById("userNumber")
 const salida = document.getElementById("usuarios")
@@ -17,21 +18,21 @@ function getIdFromButton(){
     return id
 }
 
-function findPais(id){
+function findPaisYRegion(id){
     console.log('--------------------------------------')
     console.log('Llama a la function FIND EMPLEADO')
     console.log('--------------------------------------')
-    getPais(id)
-        .then((pais) =>{
-            console.log("PROMISE RESOLVE, PASO PRO EL THEN")
-            console.log(pais, 'pais')
-            salida.textContent = `El Pais buscado es ${pais}`
-        })
-        .catch((error)=>{
-            console.log("PROMISE RESOLVE, PASO POR EL CATCH")
-            console.log(error, 'error')
-            salida.textContent = error
-        })
+    Promise.all([getPais(id),getRegion(id)])
+    .then(([pais, region]) => {
+        console.log("PROMISE RESOLVE, PASO PRO EL THEN")
+        console.log("Resultado Promise.all:", { pais, region });
+        salida.textContent = `<p>País: ${pais} | Región: ${region}</p>`;
+    })
+    .catch((error)=>{
+        console.log("PROMISE RESOLVE, PASO POR EL CATCH")
+        console.log(error, 'error')
+        salida.textContent = error
+    });
 }
 btn.addEventListener("click", ()=> {
     console.log('--------------------------------------')
@@ -40,7 +41,7 @@ btn.addEventListener("click", ()=> {
 
     try{
         const id= getIdFromButton()
-        findPais(id)
+        findPaisYRegion(id)
     }catch (error){
         const message = error instanceof Error ? error.message : "error inesperado"
         salida.textContent = message

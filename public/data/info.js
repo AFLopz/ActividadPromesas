@@ -1,14 +1,17 @@
 export const paises = [
     {
         "id": 1,
-        "pais": "España" 
+        "pais": "España",
+        "region": "Europa Occidental"
     },
     {
         "id": 2,
-        "pais": "Italia" 
+        "pais": "Italia",
+        "region": "Europa del sur"
     },
     {
         "id": 3,
-        "pais": "Portugal" 
+        "pais": "Portugal",
+        "region": "Europa Occidental"
     }
 ]
