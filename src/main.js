@@ -26,7 +26,7 @@ function findPaisYRegion(id){
     .then(([pais, region]) => {
         console.log("PROMISE RESOLVE, PASO PRO EL THEN")
         console.log("Resultado Promise.all:", { pais, region });
-        salida.textContent = `<p>País: ${pais} | Región: ${region}</p>`;
+        salida.textContent = `País: ${pais} | Región: ${region}`;
     })
     .catch((error)=>{
         console.log("PROMISE RESOLVE, PASO POR EL CATCH")
