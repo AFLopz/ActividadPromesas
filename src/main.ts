@@ -17,20 +17,21 @@ function getIdFromButton(): number | undefined {
     return id
 }
 
-async function findPais(id: number | undefined): Promise<void>{
+function findPais(id: number): void{
     console.log('--------------------------------------')
-    console.log('Llama a la function GET ID FROM BUTTON')
+    console.log('Llama a la function FIND EMPLEADO')
     console.log('--------------------------------------')
-
-    if (id === undefined) return;
-    try{
-        const pais = await getPais(id)
-        console.log(pais, 'empleado')
-        salida.textContent = `El Pais buscado es: ${pais}`
-    }catch (error){
-        console.log(error, 'Error')
-        salida.textContent = error instanceof Error ? error.message : String(error);
-    }
+    getPais(id)
+        .then((pais) =>{
+            console.log("PROMISE RESOLVE, PASO PRO EL THEN")
+            console.log(pais, 'pais')
+            salida.textContent = `El Pais buscado es ${pais}`
+        })
+        .catch((error)=>{
+            console.log("PROMISE RESOLVE, PASO POR EL CATCH")
+            console.log(error, 'error')
+            salida.textContent = error
+        })
 }
 
 btn.addEventListener("click", ()=> {
@@ -40,7 +41,7 @@ btn.addEventListener("click", ()=> {
 
     try{
         const id= getIdFromButton()
-        findPais(id)
+        if(id!= undefined)findPais(id)
     }catch (error){
         const message = error instanceof Error ? error.message : "error inesperado"
         salida.textContent = message
