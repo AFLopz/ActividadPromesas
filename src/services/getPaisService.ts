@@ -1,11 +1,11 @@
-import { paises } from "../../public/data/info.js"
+import { paises } from "../data/info"
 
-export function getPais(id) {
+export function getPais(id: number): Promise<string> {
     console.log('--------------------------------------')
     console.log('Llama a la function GET Pais')
     console.log('--------------------------------------')
 
-    const promesa = new Promise((resolve, reject) =>{
+    const promesa = new Promise<string>((resolve, reject) =>{
         //Vamos a simular la latencia de una peticion anadiendo
         //delay con setTimeout
         setTimeout(()=>{
@@ -18,5 +18,5 @@ export function getPais(id) {
             }
         }, 800)
     })
-    return promesa
+    return promesa;
 }
